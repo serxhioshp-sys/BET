@@ -1,0 +1,19 @@
+{
+  "balance": 9900.0,
+  "bets": [
+    {
+      "matchId": "401882796",
+      "home": "Real Betis",
+      "away": "Rayo Vallecano",
+      "league": "La Liga",
+      "marketId": "result",
+      "marketLabel": "Rezultati 1X2",
+      "pick": "1",
+      "selectionLabel": "Fitore e vendasve",
+      "stake": 100.0,
+      "odd": 1.8,
+      "status": "Në pritje",
+      "time": "15:16"
+    }
+  ]
+}
