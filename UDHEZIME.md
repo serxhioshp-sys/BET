@@ -1,20 +1,27 @@
-# Si të hapet Touchline
+# Touchline: përdorim dhe publikim
 
-Faqja tani përdor një server të përbashkët: të gjithë që hyjnë në të njëjtin server shohin të njëjtin bilanc dhe të njëjtat baste. Të dhënat ruhen te `paperplay-data.json`. Rezultatet e ESPN rifreskohen në server çdo 5 sekonda.
+Faqja dhe API-ja shërbehen nga i njëjti server. Në publikim përdoruesit hapin vetëm adresën publike që jep hosti, p.sh. `https://touchline.onrender.com`; nuk kanë nevojë për `localhost`. Faqja i dërgon kërkesat te API-ja në të njëjtin domain. Bilanci dhe bastet ndahen mes të gjithë përdoruesve që hyjnë me kod.
 
-## Nisja në këtë kompjuter
+## Publikimi me Render
 
-Në terminal, nga dosja e projektit:
+Projekti përmban `Dockerfile` dhe `render.yaml` për shërbim Docker, ruajtje të përhershme të gjendjes dhe konfigurim të kodit të hyrjes.
+
+1. Ngarko dosjen e projektit në një repository GitHub.
+2. Në Render, krijo një Blueprint të ri dhe lidhe me atë repository.
+3. Render lexon `render.yaml`. Vendos `SERXHOBET` si vlerë të `PAPERPLAY_ACCESS_CODE` kur kërkohet.
+4. Pasi shërbimi të bëhet gati, shpërndaj URL-në HTTPS që jep Render.
+
+Konfigurimi përdor disk të përhershëm që të mos humbasin bilanci dhe bastet pas rinisjes/publikimit. Ky disk kërkon shërbim Render me pagesë. Mos e ndrysho në një shërbim pa disk të përhershëm, përndryshe skedari i bilancit mund të humbasë gjatë rinisjes.
+
+## Nisja lokale për zhvillim
 
 ```sh
 cd /home/serxho/Projects/paperplay
 python3 server.py
 ```
 
-Hape `http://localhost:8000` në shfletues dhe përdor kodin `SERXHOBET`.
+Pastaj hape `http://localhost:8000`. Kjo adresë është vetëm për përdorim në kompjuterin ku po punon serveri; përdoruesit e faqes së publikuar përdorin URL-në publike.
 
-## Qasje nga pajisjet e tjera
+Gjendja ruhet në `paperplay-data.json` lokalisht. Në publikim, `PAPERPLAY_DATA_FILE` e drejton te disku i përhershëm. Për rezultate live, serveri duhet të ketë qasje dalëse në internet te API-ja e ESPN.
 
-Pajisjet në të njëjtin Wi-Fi mund të hapin `http://IP-ADRESA-E-KOMPJUTERIT:8000`. Serveri duhet të vazhdojë të punojë. Për përdorues në vende të ndryshme, serveri duhet publikuar në një host dhe lidhja duhet mbrojtur me HTTPS; kodi dhe bilanci i përbashkët nuk bëhen publikë automatikisht nga kjo dosje lokale.
-
-Bilanci është i përbashkët, përfshirë shtimin e kredive dhe bastet e çdo përdoruesi. Ky është demonstrim me kredi virtuale, pa para reale.
+Ky është simulim me kredi virtuale, pa para reale.

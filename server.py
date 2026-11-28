@@ -17,10 +17,10 @@ from urllib.error import URLError, HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
-DATA_FILE = ROOT / "paperplay-data.json"
+DATA_FILE = Path(os.environ.get("PAPERPLAY_DATA_FILE", str(ROOT / "paperplay-data.json")))
 ACCESS_CODE = os.environ.get("PAPERPLAY_ACCESS_CODE", "SERXHOBET")
 HOST = os.environ.get("PAPERPLAY_HOST", "0.0.0.0")
-PORT = int(os.environ.get("PAPERPLAY_PORT", "8000"))
+PORT = int(os.environ.get("PORT", os.environ.get("PAPERPLAY_PORT", "8000")))
 LEAGUES = [
     ("eng.1", "Liga Premier", "🏴"),
     ("esp.1", "La Liga", "🇪🇸"),
@@ -264,7 +264,7 @@ if __name__ == "__main__":
     if not ACCESS_CODE:
         raise SystemExit("PAPERPLAY_ACCESS_CODE nuk mund të jetë bosh")
     server = ThreadingHTTPServer((HOST, PORT), Handler)
-    print(f"Touchline po punon në http://localhost:{PORT}")
+    print(f"Touchline po shërben në portin {PORT}; përdor URL-në që jep hosti.")
     print("Bilanci dhe bastet ndahen nga të gjithë përdoruesit që hyjnë me kodin.")
     print("Për qasje nga interneti, vendose pas HTTPS reverse proxy dhe aktivizo ruajtjen e skedarit paperplay-data.json.")
     try:
