@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: touchline
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: PAPERPLAY_ACCESS_CODE
+        sync: false
+      - key: PAPERPLAY_DB_FILE
+        value: /var/data/paperplay.sqlite3
+    disk:
+      name: touchline-data
+      mountPath: /var/data
+      sizeGB: 1
